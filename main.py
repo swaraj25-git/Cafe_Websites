@@ -4,7 +4,7 @@ from flask import Flask, render_template, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import String, Integer, Boolean
-
+from flask_bootstrap import Bootstrap5
 
 
 app = Flask(__name__)
@@ -12,6 +12,7 @@ app = Flask(__name__)
 class Base(DeclarativeBase):
     pass
 
+bootstrap = Bootstrap5(app)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///cafes.db'
 db = SQLAlchemy(model_class=Base)
@@ -39,7 +40,7 @@ class Cafe(db.Model):
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template('home.html')
 
 
 # get a random cafe
@@ -53,9 +54,15 @@ def get_random():
 
 @app.route('/all',methods=['GET'])
 def get_all():
+    # global cafes_dict
     results = db.session.execute(db.select(Cafe).order_by(Cafe.name))
     all_cafes = results.scalars().all()
-    return jsonify(cafes = [cafe.to_dict() for cafe in all_cafes])
+    # print(all_cafes)
+    cafes_dict = {cafee.id: cafee.to_dict() for cafee in all_cafes}
+    # print(cafes_dict)
+
+    # return jsonify(cafes = [cafe.to_dict() for cafe in all_cafes]) #restful api
+    return render_template('index.html',all_dict = cafes_dict)
 
 
 

@@ -1,0 +1,29 @@
+
+
+Need to Search?
+Looking for the perfect spot to relax with a cup of coffee? Discover cozy cafes near you offering delicious brews, fresh pastries, and a welcoming atmosphere. Whether you're meeting friends, working remotely, or just taking a break, find the ideal cafe that suits your vibe and taste. Start exploring now!
+
+
+
+
+<div class="container">
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for cafe_id,cafe_info in all_dict.items() %}
+      <div class="col">
+        <div class="card h-100">
+          <img src="{{ cafe_info['img_url'] }}" class="card-img-top" height="350" width="1080" >
+          <div class="card-body">
+            <h5 class="card-title"> {{ cafe_info['name'] }}</h5>
+            <p class="card-text"></p>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Location: {{ cafe_info['location'] }} </li>
+            <li class="list-group-item">Price: {{ cafe_info['coffee_price'] }} </li>
+            <li class="list-group-item">Seats: {{ cafe_info['seats'] }} </li>
+          </ul>
+            <a href="{{ cafe_info['map_url'] }}" class="btn btn-primary">Road to Cafe</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

@@ -40,7 +40,7 @@ class Cafe(db.Model):
 
 @app.route('/')
 def home():
-    return render_template('home.html')
+    return render_template('index.html')
 
 
 # get a random cafe
@@ -49,7 +49,8 @@ def get_random():
     result = db.session.execute(db.select(Cafe))
     all_cafes = result.scalars().all()
     random_cafe = random.choice(all_cafes)
-    return jsonify(cafe=random_cafe.to_dict())
+    # return jsonify(cafe=random_cafe.to_dict())
+    return render_template('random.html',cafe = random_cafe.to_dict())
 
 
 @app.route('/all',methods=['GET'])
@@ -62,7 +63,11 @@ def get_all():
     # print(cafes_dict)
 
     # return jsonify(cafes = [cafe.to_dict() for cafe in all_cafes]) #restful api
-    return render_template('index.html',all_dict = cafes_dict)
+    return render_template('cafes.html',all_dict = cafes_dict,)
+
+@app.route('/faq?',methods=['GET'])
+def faq():
+    return render_template('faq.html')
 
 
 

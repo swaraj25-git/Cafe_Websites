@@ -83,7 +83,6 @@ def search():
 
 
 @app.route('/update-price/<int:cafe_id>', methods=['PATCH'])
-
 def patch_new_cafe(cafe_id):
     new_price = request.args.get('new_price')
     try:
